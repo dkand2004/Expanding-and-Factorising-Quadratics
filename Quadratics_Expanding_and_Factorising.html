@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Methods &mdash; QCE Grade 10 &middot; Quadratics</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface2: #f0eee8;
+  --border: #e2dfd6;
+  --text: #1a1916;
+  --muted: #6b6860;
+  --hint: #9e9c96;
+  --teal: #0d7a5f;
+  --teal-bg: #e8f5f1;
+  --amber: #b45309;
+  --amber-bg: #fef3e2;
+  --purple: #5b3d9e;
+  --purple-bg: #f0ecfc;
+  --coral: #c23b22;
+  --coral-bg: #fdf0ee;
+  --green: #166534;
+  --green-bg: #dcfce7;
+  --blue: #1d4ed8;
+  --blue-bg: #eff6ff;
+  --gold: #92680a;
+  --gold-bg: #fdf7e3;
+  --r: 10px;
+  --r-lg: 16px;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.65; }
+
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(247,246,242,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 2rem;
+  overflow-x: auto;
+}
+.nav-brand {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+  color: var(--teal);
+  padding: 0.9rem 1.25rem 0.9rem 0;
+  border-right: 1px solid var(--border); margin-right: 0.5rem;
+  white-space: nowrap; flex-shrink: 0;
+}
+nav a {
+  color: var(--muted); text-decoration: none;
+  font-size: 0.8rem; font-weight: 500;
+  padding: 0.9rem 0.85rem; white-space: nowrap;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+nav a:hover { color: var(--text); border-bottom-color: var(--teal); }
+
+.hero {
+  background: var(--text); color: #f7f6f2;
+  padding: 5rem 2rem 4rem; text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px; pointer-events: none;
+}
+.hero-eyebrow {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7); padding: 0.3rem 0.9rem; border-radius: 100px;
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700;
+  line-height: 1.1; margin-bottom: 1rem; letter-spacing: -0.02em;
+}
+.hero h1 em { font-style: normal; color: #f5c842; }
+.hero p { color: rgba(255,255,255,0.55); font-size: 1rem; max-width: 520px; margin: 0 auto 2rem; }
+.hero-brackets {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  color: rgba(255,255,255,0.9); margin-bottom: 2.5rem;
+  min-height: 2.2rem; transition: opacity 0.4s;
+}
+.hero-topics { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+.topic-pill {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.75); font-size: 0.78rem; font-weight: 500;
+  padding: 0.35rem 0.9rem; border-radius: 100px;
+}
+
+.page { max-width: 820px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.section-gap { height: 3rem; border-bottom: 1px solid var(--border); margin-bottom: 3rem; }
+
+.sec-head { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.75rem; }
+.sec-badge {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.4rem 0.75rem; border-radius: 100px; flex-shrink: 0; margin-top: 0.25rem;
+}
+.badge-warmup { background: #fff3e0; color: #b45309; border: 1px solid #fcd34d; }
+.badge-teal   { background: var(--teal-bg); color: var(--teal); border: 1px solid #6ee7d5; }
+.badge-amber  { background: var(--amber-bg); color: var(--amber); border: 1px solid #fcd34d; }
+.badge-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid #c4b5fd; }
+.badge-coral  { background: var(--coral-bg); color: var(--coral); border: 1px solid #fca5a5; }
+.badge-gold   { background: var(--gold-bg); color: var(--gold); border: 1px solid #fcd34d; }
+.sec-head h2 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+.sec-head p  { color: var(--muted); font-size: 0.87rem; margin-top: 0.25rem; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 1.25rem; margin-bottom: 1rem;
+}
+.card-label {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.6rem;
+}
+.label-teal   { color: var(--teal); }
+.label-amber  { color: var(--amber); }
+.label-purple { color: var(--purple); }
+.label-coral  { color: var(--coral); }
+.label-blue   { color: var(--blue); }
+.label-gold   { color: var(--gold); }
+.label-green  { color: var(--green); }
+
+.code-block {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.7;
+  background: var(--surface2); border-radius: 8px;
+  padding: 0.8rem 1rem; margin: 0.5rem 0;
+  border-left: 3px solid var(--border); white-space: pre-wrap;
+}
+.cb-teal   { border-left-color: var(--teal);   background: var(--teal-bg); }
+.cb-amber  { border-left-color: var(--amber);  background: var(--amber-bg); }
+.cb-purple { border-left-color: var(--purple); background: var(--purple-bg); }
+.cb-coral  { border-left-color: var(--coral);  background: var(--coral-bg); }
+.cb-gold   { border-left-color: var(--gold);   background: var(--gold-bg); }
+.cb-green  { border-left-color: var(--green);  background: var(--green-bg); }
+code.code-inline {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.82em;
+  background: var(--surface2); padding: 0.1em 0.4em; border-radius: 4px;
+}
+
+.analogy {
+  background: var(--surface2); border-radius: var(--r);
+  padding: 1rem 1.2rem; margin-bottom: 1rem;
+  border-left: 3px solid var(--amber);
+}
+.analogy-head { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.4rem; }
+
+.ibox {
+  background: var(--surface); border: 1.5px dashed var(--border);
+  border-radius: var(--r-lg); padding: 1.25rem; margin-bottom: 1rem;
+}
+
+ol.steps { padding-left: 1.3rem; margin: 0.5rem 0; }
+ol.steps li { margin-bottom: 0.5rem; font-size: 0.92rem; }
+ul.blist  { padding-left: 1.2rem; margin: 0.5rem 0; }
+ul.blist li { margin-bottom: 0.3rem; font-size: 0.9rem; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+@media(max-width: 600px){ .two-col { grid-template-columns: 1fr; } }
+
+.q-easy, .q-hard { border-radius: var(--r-lg); padding: 1.1rem; }
+.q-easy { background: var(--teal-bg);   border: 1px solid #6ee7d5; }
+.q-hard { background: var(--purple-bg); border: 1px solid #c4b5fd; }
+.q-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; color: var(--teal); }
+.q-hard .q-label { color: var(--purple); }
+
+.reveal-btn {
+  background: var(--text); color: var(--bg);
+  border: none; border-radius: 6px; padding: 0.4rem 1rem;
+  font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 500;
+  cursor: pointer; margin-top: 0.7rem; transition: opacity 0.15s;
+}
+.reveal-btn:hover { opacity: 0.8; }
+.ans-box {
+  display: none; margin-top: 0.75rem;
+  background: var(--surface); border-radius: 8px;
+  padding: 0.75rem 1rem; font-size: 0.88rem; border: 1px solid var(--border);
+}
+.ans-box.open { display: block; }
+
+.verdict { border-radius: 8px; padding: 0.55rem 0.9rem; font-size: 0.85rem; margin-top: 0.75rem; min-height: 2.2rem; }
+.v-ok  { background: var(--green-bg); color: var(--green); }
+.v-no  { background: var(--coral-bg); color: var(--coral); }
+.v-neu { background: var(--surface2); color: var(--muted); }
+
+.slider-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+.slider-row label { font-size: 0.82rem; color: var(--muted); min-width: 60px; }
+.slider-row input[type=range] { flex: 1; min-width: 120px; accent-color: var(--teal); }
+.slider-row select {
+  border: 1px solid var(--border); background: var(--surface2);
+  border-radius: 6px; padding: 0.3rem 0.6rem;
+  font-family: 'Inter', sans-serif; font-size: 0.85rem; color: var(--text); cursor: pointer;
+}
+.slider-val { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--teal); min-width: 40px; }
+
+.quiz-q {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 1.25rem;
+  margin-bottom: 1rem; transition: border-color 0.25s, background 0.25s;
+}
+.quiz-q.q-correct { border-color: #86efac; background: var(--green-bg); }
+.quiz-q.q-wrong   { border-color: #fca5a5; background: var(--coral-bg); }
+.q-meta { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; color: var(--muted); }
+.q-text { font-size: 0.95rem; margin-bottom: 0.85rem; }
+.q-opts { display: flex; flex-direction: column; gap: 0.4rem; }
+.q-opt {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.55rem 0.9rem;
+  font-size: 0.88rem; font-family: 'Inter', sans-serif;
+  text-align: left; cursor: pointer; color: var(--text); transition: all 0.15s;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--teal); color: var(--teal); background: var(--teal-bg); }
+.q-opt.o-correct { background: var(--green-bg); border-color: #86efac; color: var(--green); }
+.q-opt.o-wrong   { background: var(--coral-bg); border-color: #fca5a5; color: var(--coral); }
+.q-opt.o-show    { background: var(--green-bg); border-color: #86efac; color: var(--green); opacity: 0.7; }
+.q-opt:disabled  { cursor: default; }
+.q-feedback { display: none; margin-top: 0.65rem; padding: 0.55rem 0.9rem; border-radius: 8px; font-size: 0.85rem; }
+.q-feedback.show { display: block; }
+.qf-correct { background: var(--green-bg); color: var(--green); }
+.qf-wrong   { background: var(--coral-bg); color: var(--coral); }
+
+.score-wrap {
+  display: none; text-align: center;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 2.5rem 2rem; margin-top: 1rem;
+}
+.score-num { font-family: 'Syne', sans-serif; font-size: 4rem; font-weight: 700; color: var(--teal); line-height: 1; margin-bottom: 0.5rem; }
+.score-sub { color: var(--muted); font-size: 0.9rem; }
+.btn-retry {
+  display: inline-block; margin-top: 1.25rem;
+  background: var(--text); color: var(--bg);
+  font-family: 'Syne', sans-serif; font-weight: 600;
+  font-size: 0.88rem; padding: 0.65rem 1.75rem;
+  border: none; border-radius: 8px; cursor: pointer; transition: opacity 0.15s;
+}
+.btn-retry:hover { opacity: 0.85; }
+
+.formula-box {
+  text-align: center; background: var(--surface); border: 2px solid var(--border);
+  border-radius: var(--r-lg); padding: 1.2rem; margin: 0.75rem 0;
+  font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; color: var(--text);
+}
+.formula-box .f-name { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; font-family: 'Inter', sans-serif; }
+.fb-teal   { border-color: #6ee7d5; background: var(--teal-bg); }
+.fb-purple { border-color: #c4b5fd; background: var(--purple-bg); }
+.fb-gold   { border-color: #fcd34d; background: var(--gold-bg); }
+
+.expand-display {
+  text-align: center; font-family: 'JetBrains Mono', monospace;
+  font-size: 1.05rem; padding: 1rem; min-height: 4.5rem;
+  border-radius: 10px; background: var(--surface2); margin: 0.75rem 0;
+}
+.expand-display .orig   { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.3rem; }
+.expand-display .result { font-size: 1.15rem; font-weight: 600; color: var(--teal); }
+
+.step-reveal-wrap { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.75rem 0; }
+.step-btn {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.55rem 1rem;
+  font-family: 'Inter', sans-serif; font-size: 0.85rem;
+  text-align: left; cursor: pointer; color: var(--text); transition: all 0.15s;
+}
+.step-btn:hover { border-color: var(--teal); background: var(--teal-bg); }
+.step-content {
+  display: none; padding: 0.65rem 1rem;
+  background: var(--teal-bg); border-radius: 8px;
+  font-size: 0.88rem; border-left: 3px solid var(--teal);
+}
+.step-content.open { display: block; }
+.step-content.sc-amber  { background: var(--amber-bg);  border-left-color: var(--amber); }
+.step-content.sc-purple { background: var(--purple-bg); border-left-color: var(--purple); }
+
+.fac-row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.fac-label { font-size: 0.82rem; color: var(--muted); }
+.fac-input {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;
+  border: 1.5px solid var(--border); background: var(--surface);
+  border-radius: 6px; padding: 0.3rem 0.7rem; width: 70px;
+  color: var(--text); text-align: center;
+}
+.fac-input:focus { outline: none; border-color: var(--teal); }
+.fac-btn {
+  background: var(--teal); color: #fff; border: none; border-radius: 6px;
+  padding: 0.4rem 1rem; font-family: 'Inter', sans-serif; font-size: 0.85rem;
+  font-weight: 500; cursor: pointer; transition: opacity 0.15s;
+}
+.fac-btn:hover { opacity: 0.85; }
+.fac-output {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.95rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem 1rem;
+  margin-top: 0.5rem; min-height: 2.8rem; color: var(--teal);
+}
+
+.warmup-card {
+  background: var(--surface); border: 1.5px solid #fcd34d;
+  border-radius: var(--r-lg); padding: 1.25rem; margin-bottom: 1rem;
+}
+.warmup-header { display: flex; align-items: center; gap: 0.5rem; font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--amber); }
+.warmup-num {
+  width: 1.6rem; height: 1.6rem; background: var(--amber); color: #fff;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; flex-shrink: 0;
+}
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+.chip { font-size: 0.78rem; font-weight: 500; padding: 0.25rem 0.75rem; border-radius: 100px; border: 1px solid; }
+.chip-teal   { background: var(--teal-bg);   color: var(--teal);   border-color: #6ee7d5; }
+.chip-amber  { background: var(--amber-bg);  color: var(--amber);  border-color: #fcd34d; }
+.chip-purple { background: var(--purple-bg); color: var(--purple); border-color: #c4b5fd; }
+
+.mnemonic-box {
+  background: var(--surface); border: 2px dashed #fcd34d;
+  border-radius: var(--r-lg); padding: 1.1rem 1.4rem; margin: 0.75rem 0; text-align: center;
+}
+.mnemonic-box .m-title { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+.mnemonic-box .m-word  { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; }
+.mnemonic-box .m-expand { font-size: 0.82rem; color: var(--muted); margin-top: 0.3rem; }
+
+canvas { display: block; border-radius: 8px; }
+
+.cross-wrap {
+  display: flex; align-items: center; justify-content: center;
+  gap: 2rem; flex-wrap: wrap; margin: 1rem 0;
+}
+.cross-svg-box { flex-shrink: 0; }
+.cross-info { max-width: 260px; }
+.cross-step {
+  background: var(--surface2); border-radius: 8px;
+  padding: 0.5rem 0.85rem; margin-bottom: 0.4rem; font-size: 0.84rem;
+}
+.cross-step strong { color: var(--teal); }
+
+.pair-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 0.5rem; margin: 0.75rem 0; }
+.pair-cell {
+  border: 1.5px solid var(--border); border-radius: 8px;
+  padding: 0.5rem 0.25rem; text-align: center; cursor: pointer;
+  transition: all 0.2s; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+}
+.pair-cell:hover  { border-color: var(--teal); background: var(--teal-bg); }
+.pair-cell.sel    { border-color: var(--teal); background: var(--teal-bg); color: var(--teal); }
+.pair-cell.pcorr  { border-color: #86efac; background: var(--green-bg); color: var(--green); }
+.pair-cell.pwrong { border-color: #fca5a5; background: var(--coral-bg); color: var(--coral); }
+.pair-cell small  { display: block; font-size: 0.68rem; color: var(--hint); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Math Methods</div>
+  <a href="#warmup">Warm-Up</a>
+  <a href="#expanding">Expanding</a>
+  <a href="#factorising">Factorising</a>
+  <a href="#crossmethod">Cross Method</a>
+  <a href="#quiz">Pop Quiz</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow">QCE &middot; Grade 10 &middot; Math Methods</div>
+  <h1>Quadratics &mdash; <em>Expand</em> &amp; Factorise</h1>
+  <p>DOTS, Perfect Squares, and the Cross Method &mdash; built for the Queensland curriculum.</p>
+  <div class="hero-brackets" id="heroBrackets">(a + b)(a &minus; b) = a&sup2; &minus; b&sup2;</div>
+  <div class="hero-topics">
+    <div class="topic-pill">Warm-Up</div>
+    <div class="topic-pill">Expanding</div>
+    <div class="topic-pill">DOTS</div>
+    <div class="topic-pill">Perfect Squares</div>
+    <div class="topic-pill">Factorising</div>
+    <div class="topic-pill">Cross Method</div>
+    <div class="topic-pill"><strong>Pop Quiz</strong></div>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- ============ WARM-UP ============ -->
+<section id="warmup">
+  <div class="sec-head">
+    <div class="sec-badge badge-warmup">WU</div>
+    <div>
+      <h2>Warm-Up &mdash; Previous Topic Recap</h2>
+      <p>Two quick questions from Functions &amp; Relations to get your brain in gear.</p>
+    </div>
+  </div>
+
+  <div class="warmup-card">
+    <div class="warmup-header"><div class="warmup-num">1</div>Function Evaluation</div>
+    <p style="font-size:0.92rem;margin-bottom:0.6rem">Given <code class="code-inline">f(x) = 3x &minus; 1</code>, find <code class="code-inline">f(4)</code>.</p>
+    <button class="reveal-btn" data-ans="wu1">Show Answer</button>
+    <div class="ans-box" id="wu1">
+      Substitute x&nbsp;=&nbsp;4 into the rule:
+      <div class="code-block cb-teal" style="margin-top:0.5rem">f(4) = 3(4) &minus; 1 = 12 &minus; 1 = <strong>11</strong></div>
+      <span style="color:var(--green);font-size:0.85rem">&#10003; f(4) = 11</span>
+    </div>
+  </div>
+
+  <div class="warmup-card">
+    <div class="warmup-header"><div class="warmup-num">2</div>Finding an Intersection</div>
+    <p style="font-size:0.92rem;margin-bottom:0.6rem">Find the intersection of <code class="code-inline">f(x) = 2x + 1</code> and <code class="code-inline">g(x) = &minus;x + 7</code>.</p>
+    <button class="reveal-btn" data-ans="wu2">Show Answer</button>
+    <div class="ans-box" id="wu2">
+      Set f(x) = g(x) and solve:
+      <div class="code-block cb-amber">2x + 1 = &minus;x + 7
+3x = 6
+x = 2</div>
+      Substitute x&nbsp;=&nbsp;2: <code class="code-inline">f(2) = 2(2) + 1 = 5</code><br>
+      <span style="color:var(--green);font-size:0.85rem">&#10003; Intersection: <strong>(2, 5)</strong></span>
+    </div>
+  </div>
+
+  <div class="analogy" style="border-left-color:var(--teal)">
+    <div class="analogy-head" style="color:var(--teal)">Ready to level up?</div>
+    <p>Today we move from <em>linear</em> functions to <em>quadratic</em> expressions. Expanding and factorising are the two super-skills that unlock everything else in algebra.</p>
+  </div>
+</section>
+
+<div class="section-gap"></div>
+
+<!-- ============ SECTION 1: EXPANDING ============ -->
+<section id="expanding">
+  <div class="sec-head">
+    <div class="sec-badge badge-gold">01</div>
+    <div>
+      <h2>Expanding Quadratics</h2>
+      <p>DOTS (Difference of Two Squares) and Perfect Squares</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label label-gold">What does expanding mean?</div>
+    <p>Expanding means removing brackets by multiplying every term in one bracket by every term in the other. The <strong>FOIL</strong> method keeps track of all four products.</p>
+    <div class="code-block cb-gold" style="margin-top:0.6rem">(a + b)(c + d) = ac + ad + bc + bd</div>
+    <div class="chip-row">
+      <div class="chip chip-teal">F &mdash; First terms</div>
+      <div class="chip chip-amber">O &mdash; Outer terms</div>
+      <div class="chip chip-purple">I &mdash; Inner terms</div>
+      <div class="chip chip-teal">L &mdash; Last terms</div>
+    </div>
+  </div>
+
+  <!-- 1A: DOTS -->
+  <div class="card" style="border-left:3px solid var(--teal)">
+    <div class="card-label label-teal">1A &mdash; Difference of Two Squares (DOTS)</div>
+    <p>When two <strong>conjugate pairs</strong> (same terms, opposite signs) multiply, the middle terms cancel &mdash; leaving only a difference of squares.</p>
+    <div class="formula-box fb-teal" style="margin-top:0.75rem">
+      <div class="f-name">DOTS Rule</div>
+      (a + b)(a &minus; b) = a&sup2; &minus; b&sup2;
+    </div>
+    <p style="font-size:0.88rem;margin-top:0.6rem"><strong>Why does it work?</strong> Apply FOIL:</p>
+    <div class="code-block cb-teal">(a + b)(a &minus; b)
+= a&sup2; &minus; ab + ab &minus; b&sup2;
+= a&sup2; &minus; b&sup2;   &larr; the &plusmn;ab terms cancel!</div>
+  </div>
+
+  <div class="analogy">
+    <div class="analogy-head">Analogy &mdash; buying and returning</div>
+    <p>Think of +ab as buying something and &minus;ab as returning the exact same item. They cancel perfectly. The middle always disappears in a conjugate pair.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-label label-amber">Worked Examples &mdash; DOTS</div>
+    <div class="step-reveal-wrap">
+      <button class="step-btn" onclick="toggleStep('s1')">Example 1: (x + 3)(x &minus; 3) &mdash; click to reveal</button>
+      <div class="step-content" id="s1">
+        Identify a = x, b = 3, then apply the rule:<br>
+        <div class="code-block cb-teal" style="margin-top:0.5rem">(x + 3)(x &minus; 3) = x&sup2; &minus; 3&sup2; = <strong>x&sup2; &minus; 9</strong></div>
+      </div>
+      <button class="step-btn" onclick="toggleStep('s2')">Example 2: (2x + 5)(2x &minus; 5) &mdash; click to reveal</button>
+      <div class="step-content sc-amber" id="s2">
+        Identify a = 2x, b = 5:<br>
+        <div class="code-block cb-amber" style="margin-top:0.5rem">(2x + 5)(2x &minus; 5) = (2x)&sup2; &minus; 5&sup2; = 4x&sup2; &minus; 25</div>
+        Note: (2x)&sup2; = 4x&sup2;, not 2x&sup2;.
+      </div>
+      <button class="step-btn" onclick="toggleStep('s3')">Example 3: (3x &minus; 7)(3x + 7) &mdash; click to reveal</button>
+      <div class="step-content sc-purple" id="s3">
+        Even with the minus sign first, this is still a conjugate pair:<br>
+        <div class="code-block cb-purple" style="margin-top:0.5rem">(3x &minus; 7)(3x + 7) = (3x)&sup2; &minus; 7&sup2; = 9x&sup2; &minus; 49</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOTS INTERACTIVE -->
+  <div class="ibox">
+    <div class="card-label label-teal">Interactive &mdash; DOTS Explorer</div>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem">Drag the sliders to choose values of a and b. The DOTS expansion updates instantly.</p>
+    <div class="slider-row">
+      <label>a =</label>
+      <input type="range" id="dotsA" min="1" max="9" step="1" value="3">
+      <span class="slider-val" id="dotsAv">3</span>
+    </div>
+    <div class="slider-row">
+      <label>b =</label>
+      <input type="range" id="dotsB" min="1" max="9" step="1" value="4">
+      <span class="slider-val" id="dotsBv">4</span>
+    </div>
+    <div class="expand-display">
+      <div class="orig"  id="dotsOrig"></div>
+      <div class="result" id="dotsResult"></div>
+    </div>
+    <div class="verdict v-neu" id="dotsNote"></div>
+  </div>
+
+  <div class="two-col">
+    <div class="q-easy">
+      <div class="q-label">Easy</div>
+      <p>Expand: <code class="code-inline">(x + 6)(x &minus; 6)</code></p>
+      <button class="reveal-btn" data-ans="d1">Show Answer</button>
+      <div class="ans-box" id="d1">a = x, b = 6<br><strong style="color:var(--teal)">x&sup2; &minus; 36</strong></div>
+    </div>
+    <div class="q-hard">
+      <div class="q-label">Harder</div>
+      <p>Expand: <code class="code-inline">(4x + 3)(4x &minus; 3)</code></p>
+      <button class="reveal-btn" data-ans="d2">Show Answer</button>
+      <div class="ans-box" id="d2">a = 4x, b = 3<br>(4x)&sup2; &minus; 3&sup2; = <strong style="color:var(--purple)">16x&sup2; &minus; 9</strong></div>
+    </div>
+  </div>
+
+  <!-- 1B: PERFECT SQUARES -->
+  <div class="card" style="border-left:3px solid var(--amber);margin-top:1.5rem">
+    <div class="card-label label-amber">1B &mdash; Perfect Squares</div>
+    <p>A <strong>perfect square</strong> is formed when a binomial is multiplied by itself. Two forms:</p>
+    <div class="two-col" style="margin-top:0.75rem">
+      <div class="formula-box fb-teal">
+        <div class="f-name">Perfect Square (Sum)</div>
+        (a + b)&sup2; = a&sup2; + 2ab + b&sup2;
+      </div>
+      <div class="formula-box fb-purple">
+        <div class="f-name">Perfect Square (Difference)</div>
+        (a &minus; b)&sup2; = a&sup2; &minus; 2ab + b&sup2;
+      </div>
+    </div>
+    <p style="font-size:0.88rem;margin-top:0.75rem"><strong>Why does it work?</strong> Expand using FOIL:</p>
+    <div class="code-block cb-amber">(a + b)&sup2; = (a + b)(a + b) = a&sup2; + ab + ab + b&sup2; = a&sup2; + 2ab + b&sup2;
+
+(a &minus; b)&sup2; = (a &minus; b)(a &minus; b) = a&sup2; &minus; ab &minus; ab + b&sup2; = a&sup2; &minus; 2ab + b&sup2;</div>
+    <div class="mnemonic-box">
+      <div class="m-title">Memory Trick</div>
+      <div class="m-word">Square &middot; Double &middot; Square</div>
+      <div class="m-expand">First term squared + double the product + last term squared</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label label-amber">Worked Examples &mdash; Perfect Squares</div>
+    <div class="step-reveal-wrap">
+      <button class="step-btn" onclick="toggleStep('ps1')">Example 1: (x + 5)&sup2; &mdash; click to reveal</button>
+      <div class="step-content" id="ps1">
+        a = x, b = 5. Apply the sum rule:<br>
+        <div class="code-block cb-teal" style="margin-top:0.5rem">(x + 5)&sup2; = x&sup2; + 2(x)(5) + 5&sup2; = <strong>x&sup2; + 10x + 25</strong></div>
+        Check: x&sup2; (square), 2&times;x&times;5=10x (double product), 25 (square). &#10003;
+      </div>
+      <button class="step-btn" onclick="toggleStep('ps2')">Example 2: (2x &minus; 3)&sup2; &mdash; click to reveal</button>
+      <div class="step-content sc-amber" id="ps2">
+        a = 2x, b = 3. Apply the difference rule:<br>
+        <div class="code-block cb-amber" style="margin-top:0.5rem">(2x &minus; 3)&sup2; = (2x)&sup2; &minus; 2(2x)(3) + 3&sup2;
+         = 4x&sup2; &minus; 12x + 9</div>
+        Don't forget: (2x)&sup2; = 4x&sup2;, and the middle term is &minus;12x (negative!).
+      </div>
+      <button class="step-btn" onclick="toggleStep('ps3')">Example 3: (3x + 4)&sup2; &mdash; click to reveal</button>
+      <div class="step-content sc-purple" id="ps3">
+        a = 3x, b = 4:<br>
+        <div class="code-block cb-purple" style="margin-top:0.5rem">(3x + 4)&sup2; = (3x)&sup2; + 2(3x)(4) + 4&sup2;
+         = 9x&sup2; + 24x + 16</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PS INTERACTIVE -->
+  <div class="ibox">
+    <div class="card-label label-amber">Interactive &mdash; Perfect Square Builder</div>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem">Choose the type and drag the sliders. Watch the expansion and area model update live.</p>
+    <div class="slider-row">
+      <label>Type:</label>
+      <select id="psType">
+        <option value="plus">(ax + b)&sup2;</option>
+        <option value="minus">(ax &minus; b)&sup2;</option>
+      </select>
+    </div>
+    <div class="slider-row">
+      <label>a =</label>
+      <input type="range" id="psA" min="1" max="6" step="1" value="2">
+      <span class="slider-val" id="psAv">2</span>
+    </div>
+    <div class="slider-row">
+      <label>b =</label>
+      <input type="range" id="psB" min="1" max="9" step="1" value="3">
+      <span class="slider-val" id="psBv">3</span>
+    </div>
+    <div class="expand-display">
+      <div class="orig"   id="psOrig"></div>
+      <div class="result" id="psResult"></div>
+    </div>
+    <div class="verdict v-neu" id="psNote"></div>
+    <p style="font-size:0.8rem;color:var(--muted);margin-top:0.75rem">Area model &mdash; each cell shows where the terms come from:</p>
+    <canvas id="psCanvas" width="300" height="200" style="max-width:100%;margin:0 auto;"></canvas>
+  </div>
+
+  <div class="two-col">
+    <div class="q-easy">
+      <div class="q-label">Easy</div>
+      <p>Expand: <code class="code-inline">(x + 4)&sup2;</code></p>
+      <button class="reveal-btn" data-ans="pse1">Show Answer</button>
+      <div class="ans-box" id="pse1">x&sup2; + 2(x)(4) + 4&sup2;<br><strong style="color:var(--teal)">x&sup2; + 8x + 16</strong></div>
+    </div>
+    <div class="q-hard">
+      <div class="q-label">Harder</div>
+      <p>Expand: <code class="code-inline">(3x &minus; 2)&sup2;</code></p>
+      <button class="reveal-btn" data-ans="pse2">Show Answer</button>
+      <div class="ans-box" id="pse2">(3x)&sup2; &minus; 2(3x)(2) + 2&sup2;<br>= 9x&sup2; &minus; 12x + 4<br><strong style="color:var(--purple)">9x&sup2; &minus; 12x + 4</strong></div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 QUIZ -->
+  <div class="card" style="border-color:var(--gold);background:var(--gold-bg);margin-top:1.5rem">
+    <div class="card-label label-gold">&#10022; Section 1 &mdash; Quick Check</div>
+    <div id="s1quiz"></div>
+    <div class="score-wrap" id="s1score">
+      <div class="score-num" id="s1num">-/-</div>
+      <div class="score-sub" id="s1sub"></div>
+      <button class="btn-retry" onclick="buildQuiz('s1quiz','s1score','s1num','s1sub',s1Qs)">Try Again</button>
+    </div>
+  </div>
+</section>
+
+<div class="section-gap"></div>
+
+<!-- ============ SECTION 2: FACTORISING ============ -->
+<section id="factorising">
+  <div class="sec-head">
+    <div class="sec-badge badge-teal">02</div>
+    <div>
+      <h2>Factorising Quadratics</h2>
+      <p>2-term and 4-term expressions &mdash; the reverse of expanding</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label label-teal">What is factorising?</div>
+    <p>Factorising is the <strong>reverse of expanding</strong> &mdash; rewrite an expression as a product of factors. Always check for a <em>common factor first</em>.</p>
+    <div class="code-block cb-teal">x&sup2; &minus; 9   = (x + 3)(x &minus; 3)   &larr; reverse DOTS
+4x&sup2; &minus; 25 = (2x + 5)(2x &minus; 5) &larr; reverse DOTS
+x&sup2; + 6x + 9 = (x + 3)&sup2;          &larr; reverse perfect square</div>
+  </div>
+
+  <!-- 2A: 2-TERM -->
+  <div class="card" style="border-left:3px solid var(--teal)">
+    <div class="card-label label-teal">2A &mdash; Factorising 2-Term Expressions (Reverse DOTS)</div>
+    <p>When you see a <strong>difference of two perfect squares</strong>, apply DOTS in reverse:</p>
+    <div class="formula-box fb-teal">
+      <div class="f-name">Reverse DOTS</div>
+      a&sup2; &minus; b&sup2; = (a + b)(a &minus; b)
+    </div>
+    <p style="font-size:0.88rem;margin-top:0.6rem"><strong>Step-by-step:</strong></p>
+    <ol class="steps">
+      <li>Confirm exactly <strong>2 terms</strong> with a minus sign between them.</li>
+      <li>Confirm <strong>both terms are perfect squares</strong> (x&sup2;, 4x&sup2;, 9, 25, &hellip;).</li>
+      <li>Write each as a square: a&sup2; &minus; b&sup2;.</li>
+      <li>Factorise: (a + b)(a &minus; b).</li>
+    </ol>
+    <div class="step-reveal-wrap" style="margin-top:0.75rem">
+      <button class="step-btn" onclick="toggleStep('f2t1')">Example 1: x&sup2; &minus; 25</button>
+      <div class="step-content" id="f2t1">
+        x&sup2; = (x)&sup2;, 25 = 5&sup2;<br>
+        <div class="code-block cb-teal" style="margin-top:0.4rem">x&sup2; &minus; 25 = (x + 5)(x &minus; 5)</div>
+      </div>
+      <button class="step-btn" onclick="toggleStep('f2t2')">Example 2: 4x&sup2; &minus; 49</button>
+      <div class="step-content sc-amber" id="f2t2">
+        4x&sup2; = (2x)&sup2;, 49 = 7&sup2;<br>
+        <div class="code-block cb-amber" style="margin-top:0.4rem">4x&sup2; &minus; 49 = (2x + 7)(2x &minus; 7)</div>
+      </div>
+      <button class="step-btn" onclick="toggleStep('f2t3')">Example 3: 9x&sup2; &minus; 100</button>
+      <div class="step-content sc-purple" id="f2t3">
+        9x&sup2; = (3x)&sup2;, 100 = 10&sup2;<br>
+        <div class="code-block cb-purple" style="margin-top:0.4rem">9x&sup2; &minus; 100 = (3x + 10)(3x &minus; 10)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOTS FACTORISER INTERACTIVE -->
+  <div class="ibox">
+    <div class="card-label label-teal">Interactive &mdash; DOTS Factoriser</div>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem">Enter the coefficient of x (a) and the constant square root (b). For 9x&sup2;&minus;16, enter a=3, b=4.</p>
+    <div class="fac-row">
+      <span class="fac-label">a (coeff of x):</span>
+      <input class="fac-input" type="number" id="facA" value="3" min="1" max="20">
+      <span class="fac-label">b (constant):</span>
+      <input class="fac-input" type="number" id="facB" value="5" min="1" max="20">
+      <button class="fac-btn" onclick="runDotsFac()">Factorise</button>
+    </div>
+    <div class="fac-output" id="facOut">Click Factorise to see the result.</div>
+  </div>
+
+  <!-- 2B: 4-TERM GROUPING -->
+  <div class="card" style="border-left:3px solid var(--purple)">
+    <div class="card-label label-purple">2B &mdash; Factorising 4-Term Expressions (Grouping)</div>
+    <p>With <strong>4 terms</strong>, use the <strong>grouping method</strong>: pair the first two and last two terms, factor each pair, then factorise the common bracket.</p>
+    <div class="formula-box fb-purple">
+      <div class="f-name">Grouping Method</div>
+      ax + ay + bx + by = a(x + y) + b(x + y) = (a + b)(x + y)
+    </div>
+    <div class="step-reveal-wrap" style="margin-top:0.75rem">
+      <button class="step-btn" onclick="toggleStep('g1')">Example 1: x&sup2; + 3x + 2x + 6</button>
+      <div class="step-content" id="g1">
+        <ol class="steps">
+          <li>Group: (x&sup2; + 3x) + (2x + 6)</li>
+          <li>HCF from each group: x(x + 3) + 2(x + 3)</li>
+          <li>Common bracket factor:<div class="code-block cb-purple" style="margin-top:0.4rem">(x + 2)(x + 3)</div></li>
+        </ol>
+      </div>
+      <button class="step-btn" onclick="toggleStep('g2')">Example 2: 2x&sup2; &minus; 4x + 3x &minus; 6</button>
+      <div class="step-content sc-amber" id="g2">
+        <ol class="steps">
+          <li>Group: (2x&sup2; &minus; 4x) + (3x &minus; 6)</li>
+          <li>HCF from each group: 2x(x &minus; 2) + 3(x &minus; 2)</li>
+          <li>Common bracket factor:<div class="code-block cb-amber" style="margin-top:0.4rem">(2x + 3)(x &minus; 2)</div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="q-easy">
+      <div class="q-label">Easy &mdash; 2 Terms</div>
+      <p>Factorise: <code class="code-inline">x&sup2; &minus; 64</code></p>
+      <button class="reveal-btn" data-ans="fq1">Show Answer</button>
+      <div class="ans-box" id="fq1">x&sup2; &minus; 8&sup2;<br><strong style="color:var(--teal)">(x + 8)(x &minus; 8)</strong></div>
+    </div>
+    <div class="q-hard">
+      <div class="q-label">Harder &mdash; 4 Terms</div>
+      <p>Factorise: <code class="code-inline">3x&sup2; &minus; 6x + x &minus; 2</code></p>
+      <button class="reveal-btn" data-ans="fq2">Show Answer</button>
+      <div class="ans-box" id="fq2">
+        Group: (3x&sup2; &minus; 6x) + (x &minus; 2)<br>
+        = 3x(x &minus; 2) + 1(x &minus; 2)<br>
+        <strong style="color:var(--purple)">(3x + 1)(x &minus; 2)</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 QUIZ -->
+  <div class="card" style="border-color:var(--teal);background:var(--teal-bg);margin-top:1.5rem">
+    <div class="card-label label-teal">&#10022; Section 2 &mdash; Quick Check</div>
+    <div id="s2quiz"></div>
+    <div class="score-wrap" id="s2score">
+      <div class="score-num" id="s2num">-/-</div>
+      <div class="score-sub" id="s2sub"></div>
+      <button class="btn-retry" onclick="buildQuiz('s2quiz','s2score','s2num','s2sub',s2Qs)">Try Again</button>
+    </div>
+  </div>
+</section>
+
+<div class="section-gap"></div>
+
+<!-- ============ SECTION 3: CROSS METHOD ============ -->
+<section id="crossmethod">
+  <div class="sec-head">
+    <div class="sec-badge badge-purple">03</div>
+    <div>
+      <h2>Factorising &mdash; The Cross Method</h2>
+      <p>A visual, systematic technique for factorising ax&sup2; + bx + c</p>
+    </div>
+  </div>
+
+  <!-- 3A: INTRO -->
+  <div class="card" style="border-left:3px solid var(--purple)">
+    <div class="card-label label-purple">3A &mdash; What is the Cross Method?</div>
+    <p>The Cross Method (also called the <strong>AC method</strong>) is a visual grid technique for factorising ax&sup2; + bx + c into two brackets: (px + q)(rx + s).</p>
+    <div class="formula-box fb-purple" style="margin-top:0.75rem">
+      <div class="f-name">Goal</div>
+      ax&sup2; + bx + c = (px + q)(rx + s)
+    </div>
+    <p style="font-size:0.88rem;margin-top:0.75rem"><strong>The key idea:</strong> Find two numbers that <strong>multiply to a &times; c</strong> and <strong>add to b</strong>. Use them to split the middle term, then group.</p>
+
+    <div style="margin-top:1rem;text-align:center">
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:0.75rem">The cross grid &mdash; diagonals multiply, total equals the middle term:</p>
+      <div class="cross-wrap">
+        <div class="cross-svg-box">
+          <svg viewBox="0 0 180 180" width="180" height="180" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+            <!-- grid lines -->
+            <line x1="90" y1="0"   x2="90"  y2="180" stroke="#1a1916" stroke-width="2"/>
+            <line x1="0"  y1="90"  x2="180" y2="90"  stroke="#1a1916" stroke-width="2"/>
+            <!-- diagonal hints -->
+            <line x1="0" y1="0" x2="180" y2="180" stroke="#e2dfd6" stroke-width="1.5" stroke-dasharray="5,4"/>
+            <line x1="180" y1="0" x2="0" y2="180" stroke="#e2dfd6" stroke-width="1.5" stroke-dasharray="5,4"/>
+            <!-- cell labels -->
+            <text x="45" y="52" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" fill="#0d7a5f" font-weight="600">px</text>
+            <text x="135" y="52" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" fill="#b45309" font-weight="600">q</text>
+            <text x="45" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" fill="#5b3d9e" font-weight="600">rx</text>
+            <text x="135" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" fill="#c23b22" font-weight="600">s</text>
+          </svg>
+        </div>
+        <div class="cross-info">
+          <div class="cross-step"><strong>Top-left &times; Bottom-left</strong> = ax&sup2;</div>
+          <div class="cross-step"><strong>Top-right &times; Bottom-right</strong> = c</div>
+          <div class="cross-step"><strong>Diagonals add</strong> = bx</div>
+          <div class="cross-step"><strong>Answer:</strong> (top row)(bottom row)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="analogy" style="margin-top:1rem">
+      <div class="analogy-head">Analogy &mdash; multiplication table</div>
+      <p>Think of the cross as a 2&times;2 multiplication table for two binomials. All four FOIL products appear in the four cells at once.</p>
+    </div>
+
+    <div class="card-label label-purple" style="margin-top:0.75rem">Method &mdash; 4 Steps</div>
+    <ol class="steps">
+      <li>Write the quadratic as ax&sup2; + bx + c. Identify a, b and c.</li>
+      <li>Find the <strong>key pair</strong>: two numbers that <em>multiply</em> to <code class="code-inline">a &times; c</code> and <em>add</em> to <code class="code-inline">b</code>.</li>
+      <li>Split the middle term bx using the key pair.</li>
+      <li>Group in pairs and factorise using HCF from each group.</li>
+    </ol>
+  </div>
+
+  <!-- 3B: WORKED EXAMPLES -->
+  <div class="card" style="border-left:3px solid var(--amber)">
+    <div class="card-label label-amber">3B &mdash; Worked Examples</div>
+
+    <!-- EASY EXAMPLE -->
+    <div style="margin-bottom:1.5rem">
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.75rem">
+        <div class="sec-badge badge-teal" style="font-size:0.65rem">EASY</div>
+        <strong>Factorise: x&sup2; + 5x + 6</strong>
+      </div>
+      <div class="step-reveal-wrap">
+        <button class="step-btn" onclick="toggleStep('e1s1')">Step 1 &mdash; Identify a, b, c</button>
+        <div class="step-content" id="e1s1">a = 1, b = 5, c = 6</div>
+
+        <button class="step-btn" onclick="toggleStep('e1s2')">Step 2 &mdash; Key pair (multiply to a&times;c = 6, add to b = 5)</button>
+        <div class="step-content sc-amber" id="e1s2">
+          <div class="code-block cb-amber" style="margin-top:0.3rem">Try: 2 &times; 3 = 6  and  2 + 3 = 5  &#10003;
+Key pair: 2 and 3</div>
+        </div>
+
+        <button class="step-btn" onclick="toggleStep('e1s3')">Step 3 &mdash; Split the middle term</button>
+        <div class="step-content sc-purple" id="e1s3">
+          Replace 5x with 2x + 3x:
+          <div class="code-block cb-purple" style="margin-top:0.3rem">x&sup2; + 2x + 3x + 6</div>
+        </div>
+
+        <button class="step-btn" onclick="toggleStep('e1s4')">Step 4 &mdash; Group and factorise</button>
+        <div class="step-content" id="e1s4">
+          <div class="code-block cb-teal">(x&sup2; + 2x) + (3x + 6)
+= x(x + 2) + 3(x + 2)
+= <strong>(x + 3)(x + 2)</strong></div>
+          <span style="color:var(--green)">&#10003; Answer: (x + 3)(x + 2)</span>
+        </div>
+      </div>
+
+      <div style="margin-top:1rem;background:var(--surface2);border-radius:10px;padding:1rem;text-align:center">
+        <p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.75rem">Cross grid for x&sup2; + 5x + 6:</p>
+        <div class="cross-wrap" style="justify-content:center">
+          <div class="cross-svg-box">
+            <svg viewBox="0 0 160 160" width="160" height="160" xmlns="http://www.w3.org/2000/svg">
+              <line x1="80" y1="0"   x2="80"  y2="160" stroke="#1a1916" stroke-width="2"/>
+              <line x1="0"  y1="80"  x2="160" y2="80"  stroke="#1a1916" stroke-width="2"/>
+              <line x1="0"  y1="0"   x2="160" y2="160" stroke="#0d7a5f" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.6"/>
+              <line x1="160" y1="0"  x2="0"   y2="160" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.6"/>
+              <text x="40" y="46" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" fill="#0d7a5f" font-weight="600">x</text>
+              <text x="120" y="46" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" fill="#b45309" font-weight="600">2</text>
+              <text x="40" y="126" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" fill="#5b3d9e" font-weight="600">x</text>
+              <text x="120" y="126" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" fill="#c23b22" font-weight="600">3</text>
+            </svg>
+          </div>
+          <div class="cross-info" style="text-align:left">
+            <div class="cross-step" style="color:var(--teal)">x &times; x = <strong>x&sup2;</strong> &#10003;</div>
+            <div class="cross-step" style="color:var(--amber)">2 &times; 3 = <strong>6</strong> &#10003;</div>
+            <div class="cross-step" style="color:var(--purple)">Diags: x&times;3 + 2&times;x = 3x + 2x = <strong>5x</strong> &#10003;</div>
+            <div class="cross-step"><strong>Answer: (x + 2)(x + 3)</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr style="border:none;border-top:1px solid var(--border);margin:1.25rem 0">
+
+    <!-- CHALLENGING EXAMPLE -->
+    <div>
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.75rem">
+        <div class="sec-badge badge-coral" style="font-size:0.65rem">CHALLENGING</div>
+        <strong>Factorise: 6x&sup2; + 11x &minus; 10</strong>
+      </div>
+      <div class="step-reveal-wrap">
+        <button class="step-btn" onclick="toggleStep('e2s1')">Step 1 &mdash; Identify a, b, c</button>
+        <div class="step-content" id="e2s1">a = 6, b = 11, c = &minus;10</div>
+
+        <button class="step-btn" onclick="toggleStep('e2s2')">Step 2 &mdash; Key pair (multiply to a&times;c = &minus;60, add to b = 11)</button>
+        <div class="step-content sc-amber" id="e2s2">
+          <div class="code-block cb-amber" style="margin-top:0.3rem">a &times; c = 6 &times; (&minus;10) = &minus;60
+Try: &minus;4 &times; 15 = &minus;60  and  &minus;4 + 15 = 11  &#10003;
+Key pair: &minus;4 and 15</div>
+        </div>
+
+        <button class="step-btn" onclick="toggleStep('e2s3')">Step 3 &mdash; Split the middle term</button>
+        <div class="step-content sc-purple" id="e2s3">
+          Replace 11x with &minus;4x + 15x:
+          <div class="code-block cb-purple" style="margin-top:0.3rem">6x&sup2; &minus; 4x + 15x &minus; 10</div>
+        </div>
+
+        <button class="step-btn" onclick="toggleStep('e2s4')">Step 4 &mdash; Group and factorise</button>
+        <div class="step-content" id="e2s4">
+          <div class="code-block cb-teal">(6x&sup2; &minus; 4x) + (15x &minus; 10)
+= 2x(3x &minus; 2) + 5(3x &minus; 2)
+= <strong>(2x + 5)(3x &minus; 2)</strong></div>
+          <span style="color:var(--green)">&#10003; Answer: (2x + 5)(3x &minus; 2)</span><br>
+          <span style="font-size:0.82rem;color:var(--muted)">Check: (2x+5)(3x&minus;2) = 6x&sup2;&minus;4x+15x&minus;10 = 6x&sup2;+11x&minus;10 &#10003;</span>
+        </div>
+      </div>
+
+      <div style="margin-top:1rem;background:var(--surface2);border-radius:10px;padding:1rem;text-align:center">
+        <p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.75rem">Cross grid for 6x&sup2; + 11x &minus; 10:</p>
+        <div class="cross-wrap" style="justify-content:center">
+          <div class="cross-svg-box">
+            <svg viewBox="0 0 160 160" width="160" height="160" xmlns="http://www.w3.org/2000/svg">
+              <line x1="80" y1="0"   x2="80"  y2="160" stroke="#1a1916" stroke-width="2"/>
+              <line x1="0"  y1="80"  x2="160" y2="80"  stroke="#1a1916" stroke-width="2"/>
+              <line x1="0"  y1="0"   x2="160" y2="160" stroke="#0d7a5f" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.6"/>
+              <line x1="160" y1="0"  x2="0"   y2="160" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.6"/>
+              <text x="40"  y="46"  text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#0d7a5f" font-weight="600">2x</text>
+              <text x="120" y="46"  text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#b45309" font-weight="600">5</text>
+              <text x="40"  y="126" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#5b3d9e" font-weight="600">3x</text>
+              <text x="120" y="126" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#c23b22" font-weight="600">&minus;2</text>
+            </svg>
+          </div>
+          <div class="cross-info" style="text-align:left">
+            <div class="cross-step" style="color:var(--teal)">2x &times; 3x = <strong>6x&sup2;</strong> &#10003;</div>
+            <div class="cross-step" style="color:var(--amber)">5 &times; (&minus;2) = <strong>&minus;10</strong> &#10003;</div>
+            <div class="cross-step" style="color:var(--purple)">2x&times;(&minus;2) + 5&times;3x = &minus;4x+15x = <strong>11x</strong> &#10003;</div>
+            <div class="cross-step"><strong>Answer: (2x + 5)(3x &minus; 2)</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY PAIR INTERACTIVE -->
+  <div class="ibox">
+    <div class="card-label label-purple">Interactive &mdash; Find the Key Pair</div>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem">Given a quadratic, select the pair that multiplies to a&times;c and adds to b.</p>
+    <div id="pairQ" style="font-family:'JetBrains Mono',monospace;font-size:0.95rem;background:var(--surface2);padding:0.6rem 1rem;border-radius:8px;margin-bottom:0.75rem"></div>
+    <p style="font-size:0.82rem;color:var(--muted);margin-bottom:0.5rem" id="pairTarget"></p>
+    <div class="pair-grid" id="pairGrid"></div>
+    <div class="verdict v-neu" id="pairVerdict">Select the correct pair above.</div>
+    <button class="fac-btn" style="margin-top:0.75rem" onclick="nextPair()">Next Question &rarr;</button>
+  </div>
+
+  <div class="two-col">
+    <div class="q-easy">
+      <div class="q-label">Easy</div>
+      <p>Factorise using the cross method: <code class="code-inline">x&sup2; + 7x + 12</code></p>
+      <button class="reveal-btn" data-ans="cm1">Show Answer</button>
+      <div class="ans-box" id="cm1">
+        a=1, b=7, c=12. Key pair: 3 and 4 (3&times;4=12, 3+4=7)<br>
+        x&sup2; + 3x + 4x + 12 = x(x+3) + 4(x+3)<br>
+        <strong style="color:var(--teal)">(x + 3)(x + 4)</strong>
+      </div>
+    </div>
+    <div class="q-hard">
+      <div class="q-label">Challenging</div>
+      <p>Factorise using the cross method: <code class="code-inline">2x&sup2; &minus; 7x + 3</code></p>
+      <button class="reveal-btn" data-ans="cm2">Show Answer</button>
+      <div class="ans-box" id="cm2">
+        a=2, b=&minus;7, c=3. a&times;c=6. Key pair: &minus;1 and &minus;6 (&minus;1&times;&minus;6=6, &minus;1+(&minus;6)=&minus;7)<br>
+        2x&sup2; &minus; x &minus; 6x + 3 = x(2x&minus;1) &minus; 3(2x&minus;1)<br>
+        <strong style="color:var(--purple)">(x &minus; 3)(2x &minus; 1)</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 QUIZ -->
+  <div class="card" style="border-color:var(--purple);background:var(--purple-bg);margin-top:1.5rem">
+    <div class="card-label label-purple">&#10022; Section 3 &mdash; Quick Check</div>
+    <div id="s3quiz"></div>
+    <div class="score-wrap" id="s3score">
+      <div class="score-num" id="s3num">-/-</div>
+      <div class="score-sub" id="s3sub"></div>
+      <button class="btn-retry" onclick="buildQuiz('s3quiz','s3score','s3num','s3sub',s3Qs)">Try Again</button>
+    </div>
+  </div>
+</section>
+
+<div class="section-gap"></div>
+
+<!-- ============ FINAL POP QUIZ ============ -->
+<section id="quiz">
+  <div class="sec-head">
+    <div class="sec-badge badge-coral">PQ</div>
+    <div>
+      <h2>Pop Quiz &mdash; All Topics</h2>
+      <p>8 questions across DOTS, Perfect Squares, Factorising, and the Cross Method</p>
+    </div>
+  </div>
+  <div id="finalQuiz"></div>
+  <div class="score-wrap" id="finalScore">
+    <div class="score-num" id="finalNum">-/-</div>
+    <div class="score-sub" id="finalSub"></div>
+    <button class="btn-retry" onclick="buildQuiz('finalQuiz','finalScore','finalNum','finalSub',finalQs)">Try Again</button>
+  </div>
+</section>
+
+</div>
+
+<script>
+function gid(id) { return document.getElementById(id); }
+
+/* ---- Reveal buttons ---- */
+document.addEventListener('click', function(e) {
+  if (!e.target.classList.contains('reveal-btn')) return;
+  var id = e.target.getAttribute('data-ans');
+  var box = gid(id);
+  var wasOpen = box.classList.contains('open');
+  box.classList.toggle('open', !wasOpen);
+  e.target.textContent = wasOpen ? 'Show Answer' : 'Hide Answer';
+});
+
+/* ---- Step toggles ---- */
+function toggleStep(id) {
+  gid(id).classList.toggle('open');
+}
+
+/* ---- Hero animation ---- */
+var heroLines = [
+  '(a + b)(a \u2212 b) = a\u00b2 \u2212 b\u00b2',
+  '(x + 5)(x \u2212 5) = x\u00b2 \u2212 25',
+  '(a + b)\u00b2 = a\u00b2 + 2ab + b\u00b2',
+  '(x + 3)\u00b2 = x\u00b2 + 6x + 9',
+  '(a \u2212 b)\u00b2 = a\u00b2 \u2212 2ab + b\u00b2',
+  'x\u00b2 \u2212 9 = (x + 3)(x \u2212 3)'
+];
+var heroIdx = 0;
+var heroEl = gid('heroBrackets');
+setInterval(function() {
+  heroEl.style.opacity = '0';
+  setTimeout(function() {
+    heroIdx = (heroIdx + 1) % heroLines.length;
+    heroEl.textContent = heroLines[heroIdx];
+    heroEl.style.opacity = '1';
+  }, 400);
+}, 2800);
+
+/* ---- DOTS interactive ---- */
+function updateDots() {
+  var a = parseInt(gid('dotsA').value);
+  var b = parseInt(gid('dotsB').value);
+  gid('dotsAv').textContent = a;
+  gid('dotsBv').textContent = b;
+  var a2 = a * a;
+  var b2 = b * b;
+  var aStr = (a === 1) ? 'x' : (a + 'x');
+  gid('dotsOrig').textContent = '(' + aStr + ' + ' + b + ')(' + aStr + ' \u2212 ' + b + ')';
+  gid('dotsResult').textContent = '= ' + (a2 === 1 ? '' : a2) + 'x\u00b2 \u2212 ' + b2;
+  gid('dotsNote').textContent = 'DOTS: (' + a + 'x)\u00b2 = ' + a2 + 'x\u00b2,  ' + b + '\u00b2 = ' + b2;
+}
+gid('dotsA').addEventListener('input', updateDots);
+gid('dotsB').addEventListener('input', updateDots);
+updateDots();
+
+/* ---- Perfect square interactive ---- */
+function updatePS() {
+  var type = gid('psType').value;
+  var a = parseInt(gid('psA').value);
+  var b = parseInt(gid('psB').value);
+  gid('psAv').textContent = a;
+  gid('psBv').textContent = b;
+  var a2 = a * a;
+  var b2 = b * b;
+  var mid = 2 * a * b;
+  var aStr = (a === 1) ? 'x' : (a + 'x');
+  var sign = (type === 'plus') ? ' + ' : ' \u2212 ';
+  gid('psOrig').textContent = '(' + aStr + sign + b + ')\u00b2';
+  if (type === 'plus') {
+    gid('psResult').textContent = '= ' + (a2 === 1 ? '' : a2) + 'x\u00b2 + ' + mid + 'x + ' + b2;
+    gid('psNote').textContent = 'Square\u00b7Double\u00b7Square: (' + a + 'x)\u00b2=' + a2 + 'x\u00b2, 2\u00d7' + a + '\u00d7' + b + 'x=' + mid + 'x, ' + b + '\u00b2=' + b2;
+  } else {
+    gid('psResult').textContent = '= ' + (a2 === 1 ? '' : a2) + 'x\u00b2 \u2212 ' + mid + 'x + ' + b2;
+    gid('psNote').textContent = 'Square\u00b7Double\u00b7Square: (' + a + 'x)\u00b2=' + a2 + 'x\u00b2, 2\u00d7' + a + '\u00d7' + b + 'x=' + mid + 'x (neg), ' + b + '\u00b2=' + b2;
+  }
+  drawCanvas(a, b, type);
+}
+function drawCanvas(a, b, type) {
+  var canvas = gid('psCanvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var W = 300, H = 200;
+  ctx.clearRect(0, 0, W, H);
+  var cw = 105, ch = 75, ox = 50, oy = 25;
+  var sign = (type === 'plus') ? '+' : '\u2212';
+  var cells = [
+    { x: ox,      y: oy,      bg: '#e8f5f1', label: (a*a === 1 ? '' : a*a) + 'x\u00b2',     tc: '#0d7a5f' },
+    { x: ox+cw+6, y: oy,      bg: '#fef3e2', label: sign + (a*b) + 'x',                     tc: '#b45309' },
+    { x: ox,      y: oy+ch+6, bg: '#fef3e2', label: sign + (a*b) + 'x',                     tc: '#b45309' },
+    { x: ox+cw+6, y: oy+ch+6, bg: '#f0ecfc', label: '+' + (b*b),                            tc: '#5b3d9e' }
+  ];
+  cells.forEach(function(c) {
+    ctx.fillStyle = c.bg;
+    ctx.beginPath();
+    ctx.roundRect(c.x, c.y, cw, ch, 6);
+    ctx.fill();
+    ctx.strokeStyle = '#e2dfd6';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.fillStyle = c.tc;
+    ctx.font = '13px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(c.label, c.x + cw / 2, c.y + ch / 2);
+  });
+  ctx.fillStyle = '#9e9c96';
+  ctx.font = '11px Inter, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  ctx.fillText((a === 1 ? '' : a) + 'x', ox - 6, oy + ch / 2);
+  ctx.fillText('' + b, ox - 6, oy + ch + 6 + ch / 2);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'bottom';
+  ctx.fillText((a === 1 ? '' : a) + 'x', ox + cw / 2, oy - 4);
+  ctx.fillText('' + b, ox + cw + 6 + cw / 2, oy - 4);
+}
+gid('psType').addEventListener('change', updatePS);
+gid('psA').addEventListener('input', updatePS);
+gid('psB').addEventListener('input', updatePS);
+updatePS();
+
+/* ---- DOTS factoriser ---- */
+function runDotsFac() {
+  var a = parseInt(gid('facA').value);
+  var b = parseInt(gid('facB').value);
+  var out = gid('facOut');
+  if (!a || !b || a < 1 || b < 1) {
+    out.textContent = 'Please enter positive integers.';
+    out.style.color = 'var(--coral)';
+    return;
+  }
+  out.style.color = 'var(--teal)';
+  var aStr = (a === 1) ? 'x' : (a + 'x');
+  out.textContent = (a*a) + 'x\u00b2 \u2212 ' + (b*b) + '  =  (' + aStr + ' + ' + b + ')(' + aStr + ' \u2212 ' + b + ')';
+}
+
+/* ---- Key pair interactive ---- */
+var pairQs = [
+  { expr: 'x\u00b2 + 7x + 10', ac: 10, bVal: 7,  correct: [2, 5],    opts: [[2,5],[1,10],[3,4],[-2,-5]] },
+  { expr: 'x\u00b2 \u2212 5x + 6',  ac: 6,  bVal: -5, correct: [-2,-3],  opts: [[2,3],[-2,-3],[1,-6],[-1,6]] },
+  { expr: '2x\u00b2 + 7x + 3', ac: 6,  bVal: 7,  correct: [1, 6],    opts: [[1,6],[2,3],[-1,-6],[3,2]] },
+  { expr: '3x\u00b2 \u2212 10x \u2212 8', ac: -24, bVal: -10, correct: [2,-12], opts: [[2,-12],[-2,12],[4,-6],[-4,6]] },
+  { expr: 'x\u00b2 + 3x \u2212 18', ac: -18, bVal: 3, correct: [6,-3],   opts: [[6,-3],[-6,3],[2,-9],[9,-2]] }
+];
+var pairIdx = 0;
+var pairDone = false;
+
+function loadPair() {
+  pairDone = false;
+  var q = pairQs[pairIdx % pairQs.length];
+  gid('pairQ').textContent = 'Factorise: ' + q.expr;
+  gid('pairTarget').innerHTML = 'Find two numbers that <strong>multiply to ' + q.ac + '</strong> and <strong>add to ' + q.bVal + '</strong>';
+  gid('pairVerdict').className = 'verdict v-neu';
+  gid('pairVerdict').textContent = 'Select the correct pair above.';
+  var grid = gid('pairGrid');
+  grid.innerHTML = '';
+  var shuffled = q.opts.slice().sort(function() { return Math.random() - 0.5; });
+  shuffled.forEach(function(pair) {
+    var cell = document.createElement('div');
+    cell.className = 'pair-cell';
+    cell.innerHTML = pair[0] + ' and ' + pair[1] + '<small>\u00d7: ' + (pair[0] * pair[1]) + '  +: ' + (pair[0] + pair[1]) + '</small>';
+    cell.addEventListener('click', function() {
+      if (pairDone) return;
+      pairDone = true;
+      grid.querySelectorAll('.pair-cell').forEach(function(c) { c.style.pointerEvents = 'none'; });
+      var correct = (pair[0] === q.correct[0] && pair[1] === q.correct[1]) ||
+                    (pair[1] === q.correct[0] && pair[0] === q.correct[1]);
+      if (correct) {
+        cell.classList.add('pcorr');
+        gid('pairVerdict').className = 'verdict v-ok';
+        gid('pairVerdict').textContent = '\u2713 Correct! ' + pair[0] + ' \u00d7 ' + pair[1] + ' = ' + (pair[0]*pair[1]) + ' and ' + pair[0] + ' + ' + pair[1] + ' = ' + (pair[0]+pair[1]);
+      } else {
+        cell.classList.add('pwrong');
+        gid('pairVerdict').className = 'verdict v-no';
+        gid('pairVerdict').textContent = '\u2717 Not quite. The correct pair is ' + q.correct[0] + ' and ' + q.correct[1] + '.';
+        grid.querySelectorAll('.pair-cell').forEach(function(c) {
+          var t = c.innerText;
+          if (t.indexOf(q.correct[0]) !== -1 && t.indexOf(String(q.correct[1])) !== -1) {
+            c.classList.add('pcorr');
+          }
+        });
+      }
+    });
+    grid.appendChild(cell);
+  });
+}
+function nextPair() { pairIdx++; loadPair(); }
+loadPair();
+
+/* ---- Quiz engine ---- */
+var s1Qs = [
+  {
+    meta: 'Section 1 \u2014 DOTS',
+    text: 'Expand: (x + 7)(x \u2212 7)',
+    opts: ['x\u00b2 \u2212 49', 'x\u00b2 \u2212 7', 'x\u00b2 + 49', 'x\u00b2 \u2212 14x + 49'],
+    ans: 0,
+    fb: '(x+7)(x\u22127) = x\u00b2 \u2212 7\u00b2 = x\u00b2 \u2212 49. DOTS rule.'
+  },
+  {
+    meta: 'Section 1 \u2014 DOTS',
+    text: 'Expand: (5x + 2)(5x \u2212 2)',
+    opts: ['25x\u00b2 \u2212 4', '25x\u00b2 + 4', '5x\u00b2 \u2212 4', '25x\u00b2 \u2212 20x + 4'],
+    ans: 0,
+    fb: '(5x+2)(5x\u22122) = (5x)\u00b2 \u2212 2\u00b2 = 25x\u00b2 \u2212 4.'
+  },
+  {
+    meta: 'Section 1 \u2014 Perfect Squares',
+    text: 'Expand: (x + 8)\u00b2',
+    opts: ['x\u00b2 + 64', 'x\u00b2 + 8x + 64', 'x\u00b2 + 16x + 64', 'x\u00b2 + 16x + 8'],
+    ans: 2,
+    fb: '(x+8)\u00b2 = x\u00b2 + 2(x)(8) + 8\u00b2 = x\u00b2 + 16x + 64.'
+  },
+  {
+    meta: 'Section 1 \u2014 Perfect Squares',
+    text: 'Expand: (3x \u2212 2)\u00b2',
+    opts: ['9x\u00b2 \u2212 12x + 4', '9x\u00b2 + 12x + 4', '9x\u00b2 \u2212 6x + 4', '3x\u00b2 \u2212 12x + 4'],
+    ans: 0,
+    fb: '(3x\u22122)\u00b2 = (3x)\u00b2 \u2212 2(3x)(2) + 2\u00b2 = 9x\u00b2 \u2212 12x + 4.'
+  }
+];
+
+var s2Qs = [
+  {
+    meta: 'Section 2 \u2014 2-Term Factorising',
+    text: 'Factorise: x\u00b2 \u2212 36',
+    opts: ['(x \u2212 6)\u00b2', '(x + 6)(x \u2212 6)', '(x \u2212 6)(x \u2212 6)', '(x + 36)(x \u2212 1)'],
+    ans: 1,
+    fb: 'x\u00b2 \u2212 36 = x\u00b2 \u2212 6\u00b2 = (x+6)(x\u22126). Reverse DOTS.'
+  },
+  {
+    meta: 'Section 2 \u2014 2-Term Factorising',
+    text: 'Factorise: 9x\u00b2 \u2212 16',
+    opts: ['(3x \u2212 4)\u00b2', '(9x + 4)(x \u2212 4)', '(3x + 4)(3x \u2212 4)', '(3x \u2212 4)(3x \u2212 4)'],
+    ans: 2,
+    fb: '9x\u00b2 \u2212 16 = (3x)\u00b2 \u2212 4\u00b2 = (3x+4)(3x\u22124).'
+  },
+  {
+    meta: 'Section 2 \u2014 4-Term Grouping',
+    text: 'Factorise by grouping: x\u00b2 + 4x + 2x + 8',
+    opts: ['(x + 2)(x + 4)', '(x + 4)\u00b2', '(x + 2)\u00b2', '(x + 8)(x + 1)'],
+    ans: 0,
+    fb: 'Group: (x\u00b2+4x)+(2x+8) = x(x+4)+2(x+4) = (x+2)(x+4).'
+  }
+];
+
+var s3Qs = [
+  {
+    meta: 'Section 3 \u2014 Cross Method',
+    text: 'Which key pair is needed to factorise x\u00b2 + 9x + 20?',
+    opts: ['4 and 5', '2 and 10', '-4 and -5', '1 and 20'],
+    ans: 0,
+    fb: '4 \u00d7 5 = 20 and 4 + 5 = 9. Key pair: 4 and 5.'
+  },
+  {
+    meta: 'Section 3 \u2014 Cross Method',
+    text: 'Factorise: x\u00b2 + 5x + 6',
+    opts: ['(x + 1)(x + 6)', '(x + 2)(x + 3)', '(x + 6)(x \u2212 1)', '(x \u2212 2)(x \u2212 3)'],
+    ans: 1,
+    fb: 'Key pair: 2 and 3 (2\u00d73=6, 2+3=5). Answer: (x+2)(x+3).'
+  },
+  {
+    meta: 'Section 3 \u2014 Cross Method',
+    text: 'Factorise: 2x\u00b2 + 5x + 3',
+    opts: ['(2x + 1)(x + 3)', '(x + 1)(2x + 3)', '(2x + 3)(x + 1)', '(2x \u2212 1)(x \u2212 3)'],
+    ans: 2,
+    fb: 'a\u00d7c=6. Key pair: 2 and 3 (2\u00d73=6, 2+3=5). 2x\u00b2+2x+3x+3 = 2x(x+1)+3(x+1) = (2x+3)(x+1).'
+  }
+];
+
+var finalQs = [
+  {
+    meta: 'DOTS',
+    text: 'Expand: (x + 9)(x \u2212 9)',
+    opts: ['x\u00b2 \u2212 81', 'x\u00b2 + 81', 'x\u00b2 \u2212 18x + 81', 'x\u00b2 \u2212 9'],
+    ans: 0,
+    fb: '(x+9)(x\u22129) = x\u00b2 \u2212 9\u00b2 = x\u00b2 \u2212 81.'
+  },
+  {
+    meta: 'DOTS',
+    text: 'Expand: (6x + 1)(6x \u2212 1)',
+    opts: ['6x\u00b2 \u2212 1', '36x\u00b2 + 1', '36x\u00b2 \u2212 1', '36x\u00b2 \u2212 12x + 1'],
+    ans: 2,
+    fb: '(6x+1)(6x\u22121) = (6x)\u00b2 \u2212 1\u00b2 = 36x\u00b2 \u2212 1.'
+  },
+  {
+    meta: 'Perfect Squares',
+    text: 'Expand: (x + 10)\u00b2',
+    opts: ['x\u00b2 + 100', 'x\u00b2 + 10x + 100', 'x\u00b2 + 20x + 100', 'x\u00b2 + 20x + 10'],
+    ans: 2,
+    fb: '(x+10)\u00b2 = x\u00b2 + 2(x)(10) + 10\u00b2 = x\u00b2 + 20x + 100.'
+  },
+  {
+    meta: 'Perfect Squares',
+    text: 'Expand: (2x \u2212 5)\u00b2',
+    opts: ['4x\u00b2 + 20x + 25', '4x\u00b2 \u2212 20x + 25', '4x\u00b2 \u2212 10x + 25', '2x\u00b2 \u2212 20x + 25'],
+    ans: 1,
+    fb: '(2x\u22125)\u00b2 = 4x\u00b2 \u2212 2\u00b72x\u00b75 + 25 = 4x\u00b2 \u2212 20x + 25.'
+  },
+  {
+    meta: 'Factorise \u2014 DOTS reverse',
+    text: 'Factorise: 25x\u00b2 \u2212 4',
+    opts: ['(5x \u2212 2)\u00b2', '(5x + 2)(5x + 2)', '(5x + 2)(5x \u2212 2)', '(25x + 2)(x \u2212 2)'],
+    ans: 2,
+    fb: '25x\u00b2 \u2212 4 = (5x)\u00b2 \u2212 2\u00b2 = (5x+2)(5x\u22122).'
+  },
+  {
+    meta: 'Factorise \u2014 4 terms',
+    text: 'Factorise by grouping: 2x\u00b2 + x \u2212 6x \u2212 3',
+    opts: ['(2x \u2212 3)(x + 1)', '(2x + 1)(x \u2212 3)', '(x \u2212 3)(2x + 1)', '(2x \u2212 1)(x + 3)'],
+    ans: 1,
+    fb: 'Group: (2x\u00b2+x)+(\u22126x\u22123) = x(2x+1)\u22123(2x+1) = (x\u22123)(2x+1). Options B and C are equivalent.'
+  },
+  {
+    meta: 'Cross Method',
+    text: 'Factorise: x\u00b2 \u2212 3x \u2212 10',
+    opts: ['(x \u2212 5)(x + 2)', '(x + 5)(x \u2212 2)', '(x \u2212 2)(x + 5)', '(x \u2212 10)(x + 1)'],
+    ans: 0,
+    fb: 'Key pair: \u22125 and 2 (\u22125\u00d72=\u221210, \u22125+2=\u22123). x\u00b2\u22125x+2x\u221210 = x(x\u22125)+2(x\u22125) = (x\u22125)(x+2).'
+  },
+  {
+    meta: 'Cross Method \u2014 Challenging',
+    text: 'Factorise: 3x\u00b2 + 10x + 8',
+    opts: ['(3x + 4)(x + 2)', '(3x + 2)(x + 4)', '(3x + 8)(x + 1)', '(x + 4)(3x + 2)'],
+    ans: 0,
+    fb: 'a\u00d7c=24. Key pair: 4 and 6 (4\u00d76=24, 4+6=10). 3x\u00b2+4x+6x+8 = x(3x+4)+2(3x+4) = (x+2)(3x+4).'
+  }
+];
+
+function buildQuiz(quizId, scoreId, numId, subId, questions) {
+  var qDiv = gid(quizId);
+  var sDiv = gid(scoreId);
+  qDiv.innerHTML = '';
+  sDiv.style.display = 'none';
+  questions.forEach(function(q, qi) {
+    var qEl = document.createElement('div');
+    qEl.className = 'quiz-q';
+    qEl.setAttribute('data-answered', 'false');
+    var meta = document.createElement('div');
+    meta.className = 'q-meta';
+    meta.textContent = q.meta;
+    qEl.appendChild(meta);
+    var txt = document.createElement('p');
+    txt.className = 'q-text';
+    txt.textContent = (qi + 1) + '. ' + q.text;
+    qEl.appendChild(txt);
+    var opts = document.createElement('div');
+    opts.className = 'q-opts';
+    q.opts.forEach(function(optText, oi) {
+      var btn = document.createElement('button');
+      btn.className = 'q-opt';
+      btn.textContent = optText;
+      btn.addEventListener('click', function() {
+        if (qEl.getAttribute('data-answered') === 'true') return;
+        qEl.setAttribute('data-answered', 'true');
+        opts.querySelectorAll('.q-opt').forEach(function(b) { b.disabled = true; });
+        if (oi === q.ans) {
+          btn.classList.add('o-correct');
+          qEl.classList.add('q-correct');
+        } else {
+          btn.classList.add('o-wrong');
+          qEl.classList.add('q-wrong');
+          opts.querySelectorAll('.q-opt')[q.ans].classList.add('o-show');
+        }
+        var fb = document.createElement('div');
+        fb.className = 'q-feedback show ' + (oi === q.ans ? 'qf-correct' : 'qf-wrong');
+        fb.textContent = (oi === q.ans ? '\u2713 ' : '\u2717 ') + q.fb;
+        qEl.appendChild(fb);
+        checkDone(quizId, scoreId, numId, subId, questions);
+      });
+      opts.appendChild(btn);
+    });
+    qEl.appendChild(opts);
+    qDiv.appendChild(qEl);
+  });
+}
+
+function checkDone(quizId, scoreId, numId, subId, questions) {
+  var qDiv = gid(quizId);
+  var answered = qDiv.querySelectorAll('[data-answered="true"]').length;
+  if (answered < questions.length) return;
+  var correct = qDiv.querySelectorAll('.q-correct').length;
+  var total = questions.length;
+  var pct = Math.round(correct / total * 100);
+  gid(numId).textContent = correct + '/' + total;
+  gid(subId).textContent = pct + '% \u2014 ' + (pct >= 80 ? 'Excellent work!' : pct >= 60 ? 'Good effort \u2014 review any mistakes.' : 'Keep practising \u2014 try again!');
+  gid(scoreId).style.display = 'block';
+  gid(scoreId).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+buildQuiz('s1quiz', 's1score', 's1num', 's1sub', s1Qs);
+buildQuiz('s2quiz', 's2score', 's2num', 's2sub', s2Qs);
+buildQuiz('s3quiz', 's3score', 's3num', 's3sub', s3Qs);
+buildQuiz('finalQuiz', 'finalScore', 'finalNum', 'finalSub', finalQs);
+</script>
+</body>
+</html>
